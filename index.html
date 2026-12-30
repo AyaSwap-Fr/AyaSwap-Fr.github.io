@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}</style>
+<title>AyaSwap</title>
+<meta name="claude:search" content="Site d'AyaSwap, service d'échange via Discord, en français et en anglais. On prépare et copie sa demande, on voit les moyens acceptés et on lit les conditions.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;700&display=swap">
+<style>
+/* Mise en page : titre + bon d'échange détachable, puis étapes, puis conditions */
+:root{--bg:#eef5f2;--card:#fff;--fg:#0f2a27;--mute:#4f6b66;--line:#c5d9d3;--accent:#0b7a68;--on:#fff;--hi:#ffd166;
+--d:"Bricolage Grotesque",system-ui,sans-serif;--b:"Figtree",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1b19;--card:#122926;--fg:#e6f3ef;--mute:#9dbab3;--line:#28463f;--accent:#4fd1b5;--on:#06231e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1b19;--card:#122926;--fg:#e6f3ef;--mute:#9dbab3;--line:#28463f;--accent:#4fd1b5;--on:#06231e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--b)}
+.wrap{max-width:920px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav{display:flex;justify-content:space-between;gap:12px;padding-block:16px;flex-wrap:wrap}
+nav b{font:800 1.3rem var(--d)}nav a{color:var(--fg);margin-left:16px}
+h1,h2{font-family:var(--d);line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.4rem,9vw,4rem);margin:24px 0 12px}h2{font-size:1.8rem;margin:56px 0 16px}
+h1 span{background:linear-gradient(transparent 62%,var(--hi) 62%,var(--hi) 92%,transparent 92%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h1 span{background:none;color:var(--accent)}}
+:root[data-theme="dark"] h1 span{background:none;color:var(--accent)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px;align-items:center}
+.lead{color:var(--mute);font-size:1.1rem}
+.ticket{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:12px}
+label{font-weight:700;display:grid;gap:4px;min-width:0}
+select,input{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%}
+.tear{border-top:2px dashed var(--line);margin:4px -20px}
+output{display:block;white-space:pre-line;background:var(--bg);border-radius:10px;padding:12px;overflow-wrap:anywhere}
+button{font:700 1rem var(--b);background:var(--accent);color:var(--on);border:0;border-radius:10px;padding:13px;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+ol{padding-left:22px}li{margin-bottom:8px}
+details{border-bottom:1px solid var(--line);padding-block:12px}summary{font-weight:700;cursor:pointer}
+footer{color:var(--mute);padding-block:32px;font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.card h3{font:700 1.15rem var(--d);margin:0 0 8px}.card ul{margin:0;padding-left:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.chips li{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 14px;margin:0}
+.join{display:inline-block;background:var(--accent);color:var(--on);padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:700}
+nav button{padding:4px 12px;margin-left:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><b>AyaSwap</b><div><a href="#moyens" data-n="1"></a><a href="#conditions" data-n="2"></a><button type="button" id="lang"></button></div></nav>
+<main>
+<section id="accueil"><div><h1 data-h="h1"></h1><p class="lead" data-t="lead"></p><a class="join" href="https://discord.gg/8sVJBSDVAw" data-t="join"></a></div>
+</section>
+<h2 id="moyens" data-t="mt"></h2><ul class="chips" id="chips"></ul>
+<h2 id="conditions" data-t="tt"></h2><p data-t="intro"></p><div id="cards"></div>
+</main><footer><p>Contact Discord : <b>@retournant</b></p><p data-t="foot"></p></footer></div>
+<script>
+const T={"fr": {"m": ["PayPal (solde)", "PayPal (carte)", "Crypto", "Revolut", "Virement bancaire", "Stripe", "Apple Pay", "Amazon", "Paysafe (solde)", "Paysafecard FR", "Paysafecard DE", "Paysafecard GR", "Paysafecard RO"], "nav": ["Échanger", "Moyens", "Conditions"], "h1": "Vos échanges, <span>traités par notre équipe.</span>", "lead": "PayPal, crypto, Revolut, Paysafe et plus, sur Discord. De 1 € à 2 000 € par échange.", "join": "Rejoindre le Discord", "f": ["J'envoie", "Je reçois", "Montant en euros (1 à 2 000)"], "copy": "Copier ma demande", "copied": "Copié", "sel": "Texte sélectionné, copiez-le", "paste": "Collez-la dans un ticket sur notre Discord :", "msg": "Bonjour, je souhaite échanger {n} € : {a} → {b}.\nQuels sont les frais, et combien vais-je recevoir ?", "same": "Choisissez deux moyens différents.", "range": "Entrez un montant entre 1 € et 2 000 €.", "mt": "Moyens acceptés", "tt": "Conditions d'utilisation", "intro": "En ouvrant un ticket, vous acceptez ces conditions. Si vous n'êtes pas d'accord, n'utilisez pas le service.", "cards": [["Montants et frais", ["Minimum 1 €, maximum 2 000 € par échange.", "Les frais sont annoncés dans le ticket avant tout envoi.", "Envoyez exactement le montant indiqué dans le ticket."]], ["Mauvais montant et non-respect", ["Un montant différent ou le non-respect des règles peut annuler l'échange.", "Le trader peut proposer d'ajuster l'échange.", "En cas d'annulation, les frais déjà payés ou non récupérables peuvent être déduits. Le reste vous est rendu, sauf blocage imposé par la loi ou le prestataire de paiement."]], ["Compte trader bloqué", ["Si le compte d'un trader est bloqué et que l'échange ne peut pas aboutir, le trader doit vous rembourser."]], ["Vos responsabilités", ["Être majeur et utiliser votre propre argent et vos propres comptes.", "Vérifier l'adresse de réception : un envoi crypto ne peut pas être annulé.", "Respecter vos obligations légales et fiscales."]], ["Interdictions", ["Fraude, fonds volés, blanchiment ou contournement de sanctions.", "Comptes, cartes ou codes appartenant à autrui.", "Publicité sans autorisation."]], ["Disponibilité et modifications", ["Le service peut être interrompu ou modifié.", "Les conditions en ligne à l'ouverture du ticket s'appliquent à votre échange."]], ["Règles du chat", ["Pas d'insultes, de harcèlement ou de propos haineux.", "Pas de spam, de publicité ou de contenu choquant.", "Respectez les membres, l'équipe et les règles de Discord.", "Toute infraction peut entraîner une exclusion."]]], "foot": "L'équipe ne demande jamais votre mot de passe. AyaSwap n'est affilié à aucune des marques citées. Les crypto-actifs comportent un risque de perte."}, "en": {"m": ["PayPal (balance)", "PayPal (card)", "Crypto", "Revolut", "Bank transfer", "Stripe", "Apple Pay", "Amazon", "Paysafe (balance)", "Paysafecard FR", "Paysafecard DE", "Paysafecard GR", "Paysafecard RO"], "nav": ["Swap", "Methods", "Terms"], "h1": "Your swaps, <span>handled by our team.</span>", "lead": "PayPal, crypto, Revolut, Paysafe and more, on Discord. From €1 to €2,000 per swap.", "join": "Join the Discord", "f": ["I send", "I receive", "Amount in euros (1 to 2,000)"], "copy": "Copy my request", "copied": "Copied", "sel": "Text selected, copy it", "paste": "Paste it into a ticket on our Discord:", "msg": "Hi, I want to swap €{n}: {a} → {b}.\nWhat are the fees, and how much will I receive?", "same": "Choose two different methods.", "range": "Enter an amount between €1 and €2,000.", "mt": "Accepted methods", "tt": "Terms of service", "intro": "By opening a ticket, you accept these terms. If you disagree, do not use the service.", "cards": [["Amounts and fees", ["Minimum €1, maximum €2,000 per swap.", "Fees are shown in the ticket before you send anything.", "Send exactly the amount stated in the ticket."]], ["Wrong amount and broken rules", ["A different amount or a broken rule may cancel the swap.", "The trader may offer to adjust the swap.", "If cancelled, fees already paid or not recoverable may be deducted. The rest is returned, unless blocked by law or by the payment provider."]], ["Blocked trader account", ["If a trader's account is locked and the swap cannot be completed, the trader must refund you."]], ["Your responsibilities", ["Be an adult and use your own money and accounts.", "Check the receiving address: a crypto transfer cannot be reversed.", "Meet your legal and tax obligations."]], ["Prohibited use", ["Fraud, stolen funds, money laundering or sanctions evasion.", "Accounts, cards or codes belonging to someone else.", "Advertising without permission."]], ["Availability and changes", ["The service may be interrupted or changed.", "The terms online when you open your ticket apply to your swap."]], ["Chat rules", ["No insults, harassment or hate speech.", "No spam, advertising or shocking content.", "Respect members, staff and Discord's rules.", "Breaking a rule may get you removed."]]], "foot": "The team never asks for your password. AyaSwap is not affiliated with any brand listed. Crypto-assets carry a risk of loss."}},$=i=>document.getElementById(i);let L='fr';
+function render(){const t=T[L];document.documentElement.lang=L;$('lang').textContent=L==='fr'?'EN':'FR';
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=t[e.dataset.h]);
+document.querySelectorAll('[data-n]').forEach(e=>e.textContent=t.nav[e.dataset.n]);
+$('chips').innerHTML=t.m.map(x=>`<li>${x}</li>`).join('');
+$('cards').innerHTML=t.cards.map(([h,l])=>`<section class="card"><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('')}
+$('lang').onclick=()=>{L=L==='fr'?'en':'fr';render()};
+render();
+</script>
+</body>
+</html>
